@@ -3,6 +3,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
 // Services
+builder.Services.AddControllers();
 
 // App
 var app = builder.Build();
