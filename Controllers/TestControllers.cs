@@ -6,5 +6,9 @@ namespace asp_net_middleware_demo.Controllers;
 [Route("api")]
 public class TestControllers : ControllerBase
 {
-    
+    [HttpGet("test")]
+    public IActionResult Test()
+    {
+        return Ok(new { message = "Yey! Your API is working!" });
+    }
 }
