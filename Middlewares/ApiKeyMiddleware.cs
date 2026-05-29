@@ -17,14 +17,14 @@ public class ApiKeyMiddleware
             if (!context.Request.Headers.TryGetValue("ApiKey", out var apiKey))
             {
                 context.Response.StatusCode = 401;
-                await context.Response.WriteAsync("API Key missing");
+                await context.Response.WriteAsJsonAsync(new { message = "API Key missing"});
                 return;
             }
 
             if (!int.TryParse(apiKey, out int key) || key % 2 != 0)
             {
                 context.Response.StatusCode = 403;
-                await context.Response.WriteAsync("Invalid API Key");
+                await context.Response.WriteAsJsonAsync(new { message = "Invalid API KEY!"});
                 return;
             }
         }
