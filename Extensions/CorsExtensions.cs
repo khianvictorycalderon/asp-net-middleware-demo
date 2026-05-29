@@ -26,4 +26,11 @@ public static class CorsExtensions
 
         return services;
     }
+
+    public static IApplicationBuilder UseApiCors(
+        this IApplicationBuilder app
+    )
+    {
+        return app.UseCors(PolicyName);
+    }
 }
