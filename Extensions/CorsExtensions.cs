@@ -12,5 +12,18 @@ public static class CorsExtensions
         var origins = configuration
             .GetSection("Cors:AllowedOrigins")
             .Get<string[]>() ?? Array.Empty<string>();
+
+        services.AddCors(options =>
+        {
+           options.AddPolicy(PolicyName, policy =>
+           {
+               policy
+                .WithOrigins(origins)
+                .WithMethods("GET", "POST", "DELETE", "PATCH", "PUT")
+                .AllowAnyHeader();
+           });
+        });
+
+        return services;
     }
 }
