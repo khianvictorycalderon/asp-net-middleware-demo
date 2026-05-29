@@ -11,4 +11,10 @@ public class TestControllers : ControllerBase
     {
         return Ok(new { message = "Yey! Your API is working!" });
     }
+
+    [HttpPost("response")]
+    public IActionResult VerifyResponse()
+    {
+        return Ok(new { message = "Protected endpoint reached!" });
+    }
 }
